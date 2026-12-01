@@ -46,7 +46,7 @@ for puerto in puertos:
         print(puerto, "->SSH")
     elif puerto ==80 or puerto ==8080:
         print(puerto,"->HTTP")
-    elif puerto ==443:
+    elif puerto ==443:     
             print(puerto,"-> HTTPS")
     elif puerto < 1024:
             print(puerto, "-> reservado")
