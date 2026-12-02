@@ -49,6 +49,5 @@ while True:
         print("Escribe solo numeros enteros. Intenta otra vez")
     print("Gracias, registraste", edad_usuario , "años")
 
-
-
+#comentariode prueba
 
