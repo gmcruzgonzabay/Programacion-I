@@ -20,21 +20,7 @@
 # except ZeroDivisionError:
 #     print("Error: no se puede dividir la cuenta entre 0 personas")
 
-#Registro de notas
-# try:
-#     nota_estudiante= float(input("Ingresa la nota del estudiante(0 a 10):"))
-# except ValueError as detalle_error:
-#     print("La nota debe ser un numero")
-#     print("Detalle tecnico:", detalle_error)
-# else:
-#     if nota_estudiante <0 or nota_estudiante >10:
-#         print("La nota debe estar entre 0 y 10")
-#     elif nota_estudiante >=7:
-#         print("Nota registrada:" ,nota_estudiante, "- APROBADO")
-#     else:
-#         print("Nota registrada:",nota_estudiante, "-REPROBADO")
-# finally:
-#     print("Fin del registro de notas")
+pa
 
 
 #Pedir la edad hasta que sea válida
@@ -49,5 +35,5 @@ while True:
         print("Escribe solo numeros enteros. Intenta otra vez")
     print("Gracias, registraste", edad_usuario , "años")
 
-#comentariode prueba
-
+#comentario de prueba
+#comentario de prueba2
