@@ -72,6 +72,8 @@ else:
     camara_elejida=Camara("Normal")   
 camara_elejida.iniciar()
 
+#Revisar detector de rostros en OpenCV
+
 
         
 
