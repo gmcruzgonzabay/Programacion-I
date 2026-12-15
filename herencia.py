@@ -13,7 +13,8 @@ class Estudiante(Persona): #Aqui le indico que estudiante es la clase hija o her
         self.carrera=carrera         #Agrego el atributo de la clase hija
     def estudiar(self):
       print(f"{self.nombre} estudia {self.carrera}")
-    def mostrar_datos(self):
+    
+    def mostrar_datos(self): #Esta funcion esta sobreescribiendo la funcion de la clase padre
          super().mostrar_datos()
          print(self.carrera)
 
