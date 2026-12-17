@@ -2,9 +2,26 @@
 import requests
 
 #llamo o almaceno la URL del endpoint o servicio a consultar
-url= "https://www.themealdb.com/api/json/v1/1/random.php"
+
+
 
 try:
+    #Menu de Sistema
+    print("******RESTAURANTE********")
+    print("1. Plato del Dia: ")
+    print("2. Buscar Plato: ")
+    opcion= input("Seleccion una opcion:")
+
+
+    if opcion== "1":
+        url= "https://www.themealdb.com/api/json/v1/1/random.php"
+    elif opcion=="2":
+        nombre=input("Ingrese el nombre del plato:")
+        url=f"https://www.themealdb.com/api/json/v1/1/search.php?s={nombre}"
+    else:
+        print("Opcion incorrecta")
+        exit()
+
     #Hacer el pedido GET al endpoint
     respuesta= requests.get(url,timeout=10) #Tiempo de espera de la respuesta
 
@@ -17,6 +34,17 @@ try:
     #Convertir el texto JSON de la respuesta a un diccionario en Python
     datos= respuesta.json()
 
+    if datos["meals"] is None:
+        print("No se encontraron platos")
+        exit()
+
+    print("*******PLATOS ENCONTRADOS**********")
+    # for comida in datos["meals"]:
+    #     print(comida["strMeal"])
+    for index, comida in enumerate(datos["meals"], start=1):
+        print(index, comida["strMeal"])
+
+
     #tomar el primer plato consultado
     plato=datos["meals"][0]
     
@@ -25,6 +53,16 @@ try:
     print("Plato:",plato["strMeal"])
     print("Categoria:",plato["strCategory"])
     print("Pais:",plato["strArea"])
+    print("ID:",plato["idMeal"])
+    print("Imagen:",plato["strMealThumb"])
+
+    print("********INGREDIENTES*******")
+
+    for index in range(1,20):
+        ingrediente=plato[f"strIngredient{index}"]
+        if ingrediente:
+            print(ingrediente)
+
 
 except requests.exceptions.Timeout:
     print("La API tarda demasiado en responder")
