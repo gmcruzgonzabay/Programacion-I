@@ -38,30 +38,31 @@ try:
         print("No se encontraron platos")
         exit()
 
-    print("*******PLATOS ENCONTRADOS**********")
-    # for comida in datos["meals"]:
-    #     print(comida["strMeal"])
-    for index, comida in enumerate(datos["meals"], start=1):
-        print(index, comida["strMeal"])
+    if opcion== "2":
+      print("*******PLATOS ENCONTRADOS**********")
+        # for comida in datos["meals"]:
+        #     print(comida["strMeal"])
+      for index, comida in enumerate(datos["meals"], start=1):
+            print(index, comida["strMeal"])
 
-
+    elif opcion== "1":
     #tomar el primer plato consultado
-    plato=datos["meals"][0]
+        plato=datos["meals"][0]
     
     #MOstramos los datos principales del plato
-    print("*********Plato del Dia***********")
-    print("Plato:",plato["strMeal"])
-    print("Categoria:",plato["strCategory"])
-    print("Pais:",plato["strArea"])
-    print("ID:",plato["idMeal"])
-    print("Imagen:",plato["strMealThumb"])
+        print("*********Plato del Dia***********")
+        print("Plato:",plato["strMeal"])
+        print("Categoria:",plato["strCategory"])
+        print("Pais:",plato["strArea"])
+        print("ID:",plato["idMeal"])
+        print("Imagen:",plato["strMealThumb"])
 
-    print("********INGREDIENTES*******")
+        print("********INGREDIENTES*******")
 
-    for index in range(1,20):
-        ingrediente=plato[f"strIngredient{index}"]
-        if ingrediente:
-            print(ingrediente)
+        for index in range(1,20):
+            ingrediente=plato[f"strIngredient{index}"]
+            if ingrediente:
+                print(ingrediente)
 
 
 except requests.exceptions.Timeout:
